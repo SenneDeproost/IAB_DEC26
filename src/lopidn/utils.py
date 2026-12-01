@@ -65,10 +65,12 @@ def plot_routing(model, env_id, seed=0):
 
     w = np.array(w)
     for c in range(model.n_controllers):
-        plt.plot(w[:,c])
+        plt.plot(w[:, c], label=f"Controller {c}")
+
+    plt.xlabel("Timestep")
+    plt.ylabel("Routing weight")
+    plt.legend()
     plt.show()
-    #print(w[:-10])
-    #print(model.get_gains())
 
 
 def create_rl_gif(controller, args, path, seed=0):

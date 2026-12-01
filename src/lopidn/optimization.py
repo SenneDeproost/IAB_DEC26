@@ -1,4 +1,5 @@
 import torch as th
+from matplotlib import pyplot as plt
 from tqdm import tqdm
 import numpy as np
 import utils
@@ -60,6 +61,8 @@ def optimize_LMN(model, data, args, weights=None):
 
     optimizer = th.optim.Adam(model.controllers.parameters(), lr=args.learning_rate)
 
+    losses = []
+
     for epoch in tqdm(range(args.n_epochs_training)):
 
         total_loss = 0.0
@@ -98,6 +101,8 @@ def optimize_LMN(model, data, args, weights=None):
             )
         optimizer.step()
 
+        losses.append(total_loss.item())
+
         # Logging
         if epoch % 5 == 0:
             print(
@@ -110,5 +115,15 @@ def optimize_LMN(model, data, args, weights=None):
             #                         n_episodes=args.validation_n_episodes)
             #print(model.get_gains())
             #print(f'Mean return: {np.mean(val_ret)} ± {np.std(val_ret)}')
+
+
+    # Plot total loss
+    plt.plot(losses)
+    plt.xlabel('Epoch')
+    plt.ylabel('Loss')
+    plt.title(f'Training loss {args.n_controllers} PID on {args.env_id}')
+    plt.show()
+
+
     return True
 

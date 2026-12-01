@@ -29,8 +29,6 @@ class RunConfig:
     learning_rate: float = 0.0
     batch_size: int = 0
     n_epochs_training: int = 0
-    es_patience: int = 0
-    es_min_delta: float = 0.0
 
     # Episodes for data
     data_n_episodes: int = 0

@@ -62,8 +62,6 @@ huggingface-hub==0.35.3
 huggingface-sb3==3.0
 idna==3.6
 imageio==2.34.0
-imageio-ffmpeg==0.4.9
--e git+https://github.com/CORE-Robotics-Lab/Interpretable_DDTS_AISTATS2020.git@a7fde4d2a7d70477b2e6c96b140f8c6587f78791#egg=interpretable__ddts&subdirectory=../../Interpretable_DDTS_AISTATS2020
 ipykernel==6.27.1
 ipython==8.18.1
 ipywidgets==8.1.2
